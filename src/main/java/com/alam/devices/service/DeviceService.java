@@ -1,4 +1,63 @@
 package com.alam.devices.service;
 
+import com.alam.devices.dto.DeviceRequest;
+import com.alam.devices.dto.DeviceResponse;
+import com.alam.devices.exception.DeviceNotFoundException;
+import com.alam.devices.mapper.DeviceMapper;
+import com.alam.devices.model.Device;
+import com.alam.devices.model.DeviceState;
+import com.alam.devices.repository.DeviceRepository;
+import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
+
+import org.slf4j.Logger;
+
+@Service
+@Transactional(readOnly = true)
 public class DeviceService {
+
+    private static final Logger log = LoggerFactory.getLogger(DeviceService.class);
+
+    private final DeviceRepository deviceRepository;
+
+    public DeviceService(DeviceRepository deviceRepository){
+        this.deviceRepository = deviceRepository;
+    }
+
+    @Transactional
+    public DeviceResponse create(DeviceRequest request){
+        Device saved = deviceRepository.save(DeviceMapper.toEntity(request));
+        log.info("Created device with id {}", saved.getId());
+        return DeviceMapper.toResponse(saved);
+    }
+
+    private Device findDevice(Long id) {
+        return deviceRepository.findById(id)
+                .orElseThrow(() -> new DeviceNotFoundException(id));
+    }
+
+    public DeviceResponse getById(Long id){
+        return DeviceMapper.toResponse(findDevice(id));
+    }
+
+    public Page<DeviceResponse> getDevices(String brand, DeviceState state, Pageable pageable) {
+        boolean hasBrand = StringUtils.hasText(brand);
+        Page<Device> devices;
+
+        if (hasBrand && state != null) {
+            devices = deviceRepository.findByBrandAndState(brand, state, pageable);
+        } else if (hasBrand) {
+            devices = deviceRepository.findByBrand(brand, pageable);
+        } else if (state != null) {
+            devices = deviceRepository.findByState(state, pageable);
+        } else {
+            devices = deviceRepository.findAll(pageable);
+        }
+        return devices.map(DeviceMapper::toResponse);
+    }
+
 }
