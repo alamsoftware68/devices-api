@@ -1,0 +1,1439 @@
+{
+  "info": {
+    "_postman_id": "52a895b2-eb7d-486a-bead-689e219197f2",
+    "name": "DeviceAPI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "24724996",
+    "_collection_link": "https://go.postman.co/collection/24724996-52a895b2-eb7d-486a-bead-689e219197f2?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Create a Device",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"iPhone 16\",\r\n  \"brand\": \"Apple\",\r\n  \"state\": \"AVAILABLE\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/devices",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "devices"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "success",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"iPhone 15\",\r\n  \"brand\": \"Apple\",\r\n  \"state\": \"AVAILABLE\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/devices",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "devices"
+              ]
+            }
+          },
+          "status": "",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Location",
+              "value": "http://localhost:8080/api/v1/devices/1"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 18 Dec 2026 20:53:44 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 1,\n  \"name\": \"iPhone 15\",\n  \"brand\": \"Apple\",\n  \"state\": \"AVAILABLE\",\n  \"creationTime\": \"2026-12-18T20:53:44.178484100Z\"\n}"
+        },
+        {
+          "name": "Failed-Validation-Custom Exception",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"\",\r\n  \"brand\": \"Motorolla\",\r\n  \"state\": \"INACTIVE\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/devices",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "devices"
+              ]
+            }
+          },
+          "status": "",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 18 Dec 2026 22:07:58 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"detail\": \"Validation failed\",\n  \"status\": 400,\n  \"title\": \"Bad Request\",\n  \"errors\": {\n    \"name\": \"must not be blank\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Update - PATCH",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"brand\": \"Nokia\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/devices/5",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            "5"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "PATCH Update - Success",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"state\": \"IN_USE\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/devices/5",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "devices",
+                "5"
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "105"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 19 Dec 2026 10:55:04 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 5,\n  \"name\": \"iPhone 16\",\n  \"brand\": \"Apple\",\n  \"state\": \"IN_USE\",\n  \"creationTime\": \"2026-12-19T10:52:06.765608Z\"\n}"
+        },
+        {
+          "name": "PATCH-Update-ChangeName-Validation-InUse state",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"New Name\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/devices/5",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "devices",
+                "5"
+              ]
+            }
+          },
+          "status": "",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 19 Dec 2026 10:57:32 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"detail\": \"Name and brand cannot be updated while the device is in use\",\n  \"status\": 409,\n  \"title\": \"Conflict\"\n}"
+        },
+        {
+          "name": "PATCH-Update-ChangeBrand-Validation-For-InUse state",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"brand\": \"Nokia\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/devices/5",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "devices",
+                "5"
+              ]
+            }
+          },
+          "status": "",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 19 Dec 2026 11:01:24 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"detail\": \"Name and brand cannot be updated while the device is in use\",\n  \"status\": 409,\n  \"title\": \"Conflict\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Update - PUT",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Samsung 27 Ultra\",\r\n    \"brand\": \"Samsung\",\r\n    \"state\": \"AVAILABLE\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/devices/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            "2"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "PUT-Validation",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"state\": \"AVAILABLE\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/devices/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "devices",
+                "2"
+              ]
+            }
+          },
+          "status": "",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 19 Dec 2026 11:07:32 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"detail\": \"Validation failed\",\n  \"status\": 400,\n  \"title\": \"Bad Request\",\n  \"errors\": {\n    \"brand\": \"must not be blank\",\n    \"name\": \"must not be blank\"\n  }\n}"
+        },
+        {
+          "name": "PUT-Success",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Samsung 27 Ultra\",\r\n    \"brand\": \"Samsung\",\r\n    \"state\": \"AVAILABLE\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/devices/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "devices",
+                "2"
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "117"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 19 Dec 2026 11:14:53 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 2,\n  \"name\": \"Samsung 27 Ultra\",\n  \"brand\": \"Samsung\",\n  \"state\": \"AVAILABLE\",\n  \"creationTime\": \"2026-12-18T20:58:43.483833Z\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get Device By Id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/devices/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            "2"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/devices/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "devices",
+                "1"
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "108"
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 18 Dec 2026 20:56:06 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 1,\n  \"name\": \"iPhone 15\",\n  \"brand\": \"Apple\",\n  \"state\": \"AVAILABLE\",\n  \"creationTime\": \"2026-12-18T20:53:44.178484Z\"\n}"
+        },
+        {
+          "name": "Failure-Custom Exception",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/devices/999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "devices",
+                "999"
+              ]
+            }
+          },
+          "status": "",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 18 Dec 2026 22:06:42 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"detail\": \"Device not found with id999\",\n  \"status\": 404,\n  \"title\": \"Not Found\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get All Devices",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/devices",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "devices"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Get All Devices",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/devices",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "devices"
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "636"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 19 Dec 2026 11:25:55 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"content\": [\n    {\n      \"id\": 1,\n      \"name\": \"iPhone 15\",\n      \"brand\": \"Apple\",\n      \"state\": \"AVAILABLE\",\n      \"creationTime\": \"2026-12-18T20:53:44.178484Z\"\n    },\n    {\n      \"id\": 2,\n      \"name\": \"Samsung 27 Ultra\",\n      \"brand\": \"Samsung\",\n      \"state\": \"AVAILABLE\",\n      \"creationTime\": \"2026-12-18T20:58:43.483833Z\"\n    },\n    {\n      \"id\": 3,\n      \"name\": \"Google Pixel\",\n      \"brand\": \"Google\",\n      \"state\": \"IN_USE\",\n      \"creationTime\": \"2026-12-18T21:04:12.831879Z\"\n    },\n    {\n      \"id\": 4,\n      \"name\": \"Motorolla Edge\",\n      \"brand\": \"Motorolla\",\n      \"state\": \"INACTIVE\",\n      \"creationTime\": \"2026-12-18T21:04:57.149469Z\"\n    },\n    {\n      \"id\": 5,\n      \"name\": \"iPhone 16\",\n      \"brand\": \"Apple\",\n      \"state\": \"IN_USE\",\n      \"creationTime\": \"2026-12-19T10:52:06.765608Z\"\n    }\n  ],\n  \"page\": {\n    \"size\": 20,\n    \"number\": 0,\n    \"totalElements\": 5,\n    \"totalPages\": 1\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Search by brand name",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/devices?brand=apple",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "devices"
+          ],
+          "query": [
+            {
+              "key": "brand",
+              "value": "apple"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/devices?brand=apple",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "devices"
+              ],
+              "query": [
+                {
+                  "key": "brand",
+                  "value": "apple"
+                }
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "185"
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 18 Dec 2026 21:01:09 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"content\": [\n    {\n      \"id\": 1,\n      \"name\": \"iPhone 15\",\n      \"brand\": \"Apple\",\n      \"state\": \"AVAILABLE\",\n      \"creationTime\": \"2026-12-18T20:53:44.178484Z\"\n    }\n  ],\n  \"page\": {\n    \"size\": 20,\n    \"number\": 0,\n    \"totalElements\": 1,\n    \"totalPages\": 1\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Search Using state IN_USE",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/devices?state=IN_USE",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "devices"
+          ],
+          "query": [
+            {
+              "key": "state",
+              "value": "IN_USE"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/devices?state=IN_USE",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "devices"
+              ],
+              "query": [
+                {
+                  "key": "state",
+                  "value": "IN_USE"
+                }
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "186"
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 18 Dec 2026 21:05:14 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"content\": [\n    {\n      \"id\": 3,\n      \"name\": \"Google Pixel\",\n      \"brand\": \"Google\",\n      \"state\": \"IN_USE\",\n      \"creationTime\": \"2026-12-18T21:04:12.831879Z\"\n    }\n  ],\n  \"page\": {\n    \"size\": 20,\n    \"number\": 0,\n    \"totalElements\": 1,\n    \"totalPages\": 1\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Search Using state IN_USE And Brand",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/devices?brand=Google&state=IN_USE",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "devices"
+          ],
+          "query": [
+            {
+              "key": "brand",
+              "value": "Google"
+            },
+            {
+              "key": "state",
+              "value": "IN_USE"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/devices?brand=Google&state=IN_USE",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "devices"
+              ],
+              "query": [
+                {
+                  "key": "brand",
+                  "value": "Google"
+                },
+                {
+                  "key": "state",
+                  "value": "IN_USE"
+                }
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "186"
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 18 Dec 2026 21:07:47 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"content\": [\n    {\n      \"id\": 3,\n      \"name\": \"Google Pixel\",\n      \"brand\": \"Google\",\n      \"state\": \"IN_USE\",\n      \"creationTime\": \"2026-12-18T21:04:12.831879Z\"\n    }\n  ],\n  \"page\": {\n    \"size\": 20,\n    \"number\": 0,\n    \"totalElements\": 1,\n    \"totalPages\": 1\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Search Using page and size with desc",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/devices?page=0&size=2&sort=name,desc",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "devices"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "2"
+            },
+            {
+              "key": "sort",
+              "value": "name,desc"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Search Using page and size with desc",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/devices?page=0&size=2&sort=name,desc",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "devices"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "2"
+                },
+                {
+                  "key": "sort",
+                  "value": "name,desc"
+                }
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "310"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 19 Dec 2026 21:57:40 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"content\": [\n    {\n      \"id\": 2,\n      \"name\": \"Samsung 27 Ultra\",\n      \"brand\": \"Samsung\",\n      \"state\": \"AVAILABLE\",\n      \"creationTime\": \"2026-12-18T20:58:43.483833Z\"\n    },\n    {\n      \"id\": 4,\n      \"name\": \"Motorolla Edge\",\n      \"brand\": \"Motorolla\",\n      \"state\": \"INACTIVE\",\n      \"creationTime\": \"2026-12-18T21:04:57.149469Z\"\n    }\n  ],\n  \"page\": {\n    \"size\": 2,\n    \"number\": 0,\n    \"totalElements\": 5,\n    \"totalPages\": 3\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "PATCH creationTime",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"creationTime\": \"2020-01-01T00:00:00Z\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/devices/5",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            "5"
+          ]
+        },
+        "description": "Generated from cURL: curl --location --request PATCH 'http://localhost:8080/api/v1/devices/1' \\\n--header 'Content-Type: application/json' \\\n--data '{\"creationTime\": \"2020-01-01T00:00:00Z\"}'"
+      },
+      "response": [
+        {
+          "name": "PATCH-Update-creationTime-for-InUse-Validation",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"creationTime\": \"2020-01-01T00:00:00Z\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/devices/5",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "devices",
+                "5"
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "105"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 19 Dec 2026 11:19:32 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 5,\n  \"name\": \"iPhone 16\",\n  \"brand\": \"Apple\",\n  \"state\": \"IN_USE\",\n  \"creationTime\": \"2026-12-19T10:52:06.765608Z\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Delete-CannotDelete-InUseState",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/devices/5",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            "5"
+          ]
+        },
+        "description": "Generated from cURL: curl --location --request DELETE 'http://localhost:8080/api/v1/devices/1'"
+      },
+      "response": [
+        {
+          "name": "Delete-CannotDeleteInUse",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/devices/5",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "devices",
+                "5"
+              ]
+            }
+          },
+          "status": "",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 19 Dec 2026 11:23:37 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"detail\": \"Device with id 5 is in use and cannot be deleted\",\n  \"status\": 409,\n  \"title\": \"Conflict\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Delete-Available-State",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/devices/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            "1"
+          ]
+        },
+        "description": "Generated from cURL: curl --location --request DELETE 'http://localhost:8080/api/v1/devices/2'"
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/devices/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "devices",
+                "1"
+              ]
+            }
+          },
+          "status": "",
+          "code": 204,
+          "_postman_previewlanguage": "text",
+          "header": [
+            {
+              "key": "Date",
+              "value": "Sat, 19 Dec 2026 11:26:09 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": ""
+        }
+      ]
+    },
+    {
+      "name": "Delete-DeviceNotFound",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/devices/999",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            "999"
+          ]
+        },
+        "description": "Generated from cURL: curl --location --request DELETE 'http://localhost:8080/api/v1/devices/999'"
+      },
+      "response": [
+        {
+          "name": "Delete-DeviceNotFound",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/devices/999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "devices",
+                "999"
+              ]
+            }
+          },
+          "status": "",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 19 Dec 2026 11:27:00 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"detail\": \"Device not found with id999\",\n  \"status\": 404,\n  \"title\": \"Not Found\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Patch-WithEmptyName-Validation",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"   \"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/devices/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            "1"
+          ]
+        },
+        "description": "Generated from cURL: curl --location --request PATCH 'http://localhost:8080/api/v1/devices/1' \\\n--header 'Content-Type: application/json' \\\n--data '{\"name\": \"   \"}'"
+      },
+      "response": [
+        {
+          "name": "Patch-WithEmptyName-Validation",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"   \"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/devices/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "devices",
+                "1"
+              ]
+            }
+          },
+          "status": "",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 19 Dec 2026 11:28:35 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"detail\": \"Validation failed\",\n  \"status\": 400,\n  \"title\": \"Bad Request\",\n  \"errors\": {\n    \"name\": \"must not be blank\"\n  }\n}"
+        }
+      ]
+    }
+  ]
+}
