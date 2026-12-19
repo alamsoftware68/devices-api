@@ -11,6 +11,24 @@ services:
       - "3307:3306"
     volumes:
       - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "devices_user", "-pdevices_pass"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    container_name: devices-api
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/devices_db
+      DB_USERNAME: devices_user
+      DB_PASSWORD: devices_pass
+    ports:
+      - "8080:8080"
 
 volumes:
   mysql-data:
