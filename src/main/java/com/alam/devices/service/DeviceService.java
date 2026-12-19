@@ -1,7 +1,9 @@
 package com.alam.devices.service;
 
+import com.alam.devices.dto.DevicePatchRequest;
 import com.alam.devices.dto.DeviceRequest;
 import com.alam.devices.dto.DeviceResponse;
+import com.alam.devices.exception.DeviceInUseException;
 import com.alam.devices.exception.DeviceNotFoundException;
 import com.alam.devices.mapper.DeviceMapper;
 import com.alam.devices.model.Device;
@@ -58,6 +60,59 @@ public class DeviceService {
             devices = deviceRepository.findAll(pageable);
         }
         return devices.map(DeviceMapper::toResponse);
+    }
+
+    @Transactional
+    public DeviceResponse update(Long id, DeviceRequest request) {
+        Device device = findDevice(id);
+        validateNameAndBrandChange(device, request.name(), request.brand());
+
+        device.setName(request.name());
+        device.setBrand(request.brand());
+        device.setState(request.state());
+
+        log.info("Updated device with id {}", id);
+        return DeviceMapper.toResponse(device);
+    }
+
+    private void validateNameAndBrandChange(Device device, String newName, String newBrand) {
+        boolean nameOrBrandChanged = !device.getName().equals(newName)
+                || !device.getBrand().equals(newBrand);
+
+        if (device.getState() == DeviceState.IN_USE && nameOrBrandChanged) {
+            throw new DeviceInUseException("Name and brand cannot be updated while the device is in use");
+        }
+
+    }
+
+    @Transactional
+    public DeviceResponse patch(Long id, DevicePatchRequest request) {
+        Device device = findDevice(id);
+
+        String newName = request.name() != null ? request.name() : device.getName();
+        String newBrand = request.brand() != null ? request.brand() : device.getBrand();
+        validateNameAndBrandChange(device, newName, newBrand);
+
+        device.setName(newName);
+        device.setBrand(newBrand);
+        if (request.state() != null) {
+            device.setState(request.state());
+        }
+
+        log.info("Patched device with id {}", id);
+        return DeviceMapper.toResponse(device);
+    }
+
+    @Transactional
+    public void delete(Long id) {
+        Device device = findDevice(id);
+
+        if (device.getState() == DeviceState.IN_USE) {
+            throw new DeviceInUseException("Device with id " + id + " is in use and cannot be deleted");
+        }
+
+        deviceRepository.delete(device);
+        log.info("Deleted device with id {}", id);
     }
 
 }
